@@ -1,0 +1,22 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE document_embeddings (
+    id UUID PRIMARY KEY,
+    file_id UUID NOT NULL REFERENCES file_metadata(id) ON DELETE CASCADE,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chunk_text TEXT NOT NULL,
+    embedding VECTOR(768),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE file_categories (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES users(id),
+    file_id UUID NOT NULL REFERENCES file_metadata(id) ON DELETE CASCADE,
+    category VARCHAR(100) NOT NULL,
+    confidence FLOAT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_embeddings_file ON document_embeddings(file_id);
+CREATE INDEX idx_categories_user ON file_categories(user_id);
