@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
   servlet:
     context-path: /api/v1
 
@@ -8,9 +8,9 @@ spring:
     name: syncdrive
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/syncdrive
-    username: syncdrive_user
-    password: syncdrive_password
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/syncdrive}
+    username: ${SPRING_DATASOURCE_USERNAME:syncdrive_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:syncdrive_password}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -26,12 +26,12 @@ spring:
     locations: classpath:db/migration
 
 jwt:
-  secret: your-secret-key-must-be-at-least-64-characters-long-for-hs512-signing
-  expiration: 86400000
+  secret: ${JWT_SECRET:your-secret-key-must-be-at-least-64-characters-long-for-hs512-signing}
+  expiration: ${JWT_EXPIRATION:86400000}
 
 storage:
   local:
-    base-path: ./storage
+    base-path: ${STORAGE_LOCAL_BASE_PATH:./storage}
 
 logging:
   level:
